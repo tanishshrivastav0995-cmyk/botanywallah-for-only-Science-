@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BotanyWallah - Life Science Learning Platform</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4fff6;color:#1b4332}
+
+header{background:#2d6a4f;padding:15px 30px;display:flex;justify-content:space-between;align-items:center;color:white}
+header h1{font-size:24px}
+nav a{color:white;margin-left:20px;text-decoration:none;font-weight:bold;cursor:pointer}
+
+.hero{height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6');background-size:cover;color:white}
+.hero h2{font-size:48px;margin-bottom:10px}
+.hero p{font-size:20px;margin-bottom:20px}
+.hero button{padding:12px 25px;border:none;border-radius:6px;background:#95d5b2;font-weight:bold;cursor:pointer}
+
+section{padding:60px 20px;text-align:center}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;margin-top:30px}
+.card{background:white;padding:25px;border-radius:10px;width:280px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+
+footer{background:#2d6a4f;color:white;padding:20px;text-align:center}
+
+.btn{background:#2d6a4f;color:white;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;margin:5px}
+
+.social-btns button{margin:10px;padding:12px 20px;border:none;border-radius:6px;background:#40916c;color:white;cursor:pointer}
+
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);justify-content:center;align-items:center}
+.modal-content{background:white;padding:30px;border-radius:10px;width:340px;text-align:center}
+.modal-content input{width:100%;padding:10px;margin:8px 0;border-radius:5px;border:1px solid #ccc}
+.close{float:right;cursor:pointer}
+
+.dashboard{display:none;padding:40px;background:#e9f5ee;margin:20px;border-radius:10px}
+.note-item{background:white;padding:12px;margin:10px 0;border-radius:6px}
+.resource-item{background:#fff;padding:12px;margin:10px 0;border-radius:6px;border-left:5px solid #40916c}
+.student-item{background:white;padding:8px;margin:6px 0;border-radius:5px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌿 BotanyWallah</h1>
+<nav>
+<a href="#">Home</a>
+<a href="#courses">Courses</a>
+<a onclick="openStudentSignup()">Student Sign Up</a>
+<a onclick="openAdminLogin()">Admin Login</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Life Science & Biology Learning Platform</h2>
+<p>For School Students • NEET Aspirants • Life Science Learners</p>
+<button onclick="scrollToCourses()">Start Learning</button>
+</section>
+
+<section id="courses">
+<h2>Courses</h2>
+<div class="cards">
+<div class="card"><h3>Class 11 Biology</h3></div>
+<div class="card"><h3>Class 12 Biology</h3></div>
+<div class="card"><h3>NEET Biology</h3></div>
+<div class="card"><h3>BSc Life Science</h3></div>
+</div>
+</section>
+
+<section>
+<h2>Follow Us</h2>
+<div class="social-btns" id="socialButtons">
+<button onclick="openLink('#')">YouTube</button>
+<button onclick="openLink('#')">Instagram</button>
+<button onclick="openLink('#')">Telegram</button>
+</div>
+</section>
+
+<section>
+<h2>Contact</h2>
+<p>Email: <a href="mailto:botanywallah07@gmail.com">botanywallah07@gmail.com</a></p>
+</section>
+
+<footer>© 2026 BotanyWallah | Biology Learning Platform</footer>
+
+
+<!-- ================= STUDENT SIGNUP ================= -->
+<div class="modal" id="studentModal">
+<div class="modal-content">
+<span class="close" onclick="closeStudentSignup()">✖</span>
+<h3>Student Registration</h3>
+<input id="studentName" placeholder="Full Name">
+<input id="studentEmail" placeholder="Email">
+<input id="studentMobile" placeholder="Mobile Number">
+<button class="btn" onclick="registerStudent()">Register</button>
+<p id="studentMsg"></p>
+</div>
+</div>
+
+
+<!-- ================= ADMIN LOGIN ================= -->
+<div class="modal" id="adminModal">
+<div class="modal-content">
+<span class="close" onclick="closeAdminLogin()">✖</span>
+<h3>Admin Login</h3>
+<input id="adminUser" placeholder="Mobile or Email">
+<input id="adminPass" type="password" placeholder="Password">
+<button class="btn" onclick="loginAdmin()">Login</button>
+<p id="adminMsg"></p>
+</div>
+</div>
+
+
+<!-- ================= ADMIN DASHBOARD ================= -->
+<div class="dashboard" id="adminDashboard">
+<h2>Admin Control Panel</h2>
+
+<hr><br>
+<h3>Upload Notes</h3>
+<input id="noteTitle" placeholder="Note Title">
+<textarea id="noteContent" placeholder="Note content" style="width:100%;height:80px"></textarea>
+<br>
+<button class="btn" onclick="uploadNote()">Upload Note</button>
+<div id="notesList"></div>
+
+<br><hr><br>
+<h3>Add Google Drive Folder / Resource Link</h3>
+<input id="resourceTitle" placeholder="Folder / Resource Name">
+<input id="resourceLink" placeholder="Paste Google Drive Link">
+<button class="btn" onclick="addResource()">Add Resource</button>
+<div id="resourceList"></div>
+
+<br><hr><br>
+<h3>Add Social Media Button</h3>
+<input id="socialName" placeholder="Platform Name (YouTube etc)">
+<input id="socialLink" placeholder="Profile Link">
+<button class="btn" onclick="addSocial()">Add Social Button</button>
+
+<br><hr><br>
+<h3>Registered Students</h3>
+<div id="studentList"></div>
+
+</div>
+
+
+<script>
+
+let students=[]
+
+function scrollToCourses(){
+document.getElementById('courses').scrollIntoView({behavior:'smooth'})
+}
+
+function openLink(link){window.open(link,'_blank')}
+
+
+function openStudentSignup(){document.getElementById('studentModal').style.display='flex'}
+function closeStudentSignup(){document.getElementById('studentModal').style.display='none'}
+
+function registerStudent(){
+let name=document.getElementById('studentName').value
+let email=document.getElementById('studentEmail').value
+let mobile=document.getElementById('studentMobile').value
+
+if(name && (email || mobile)){
+students.push({name,email,mobile})
+updateStudentList()
+document.getElementById('studentMsg').style.color='green'
+document.getElementById('studentMsg').innerText='Registration successful'
+}
+else{
+document.getElementById('studentMsg').style.color='red'
+document.getElementById('studentMsg').innerText='Fill all details'
+}
+}
+
+function updateStudentList(){
+let list=document.getElementById('studentList')
+list.innerHTML=''
+students.forEach(s=>{
+let div=document.createElement('div')
+div.className='student-item'
+div.innerHTML=`${s.name} | ${s.email || ''} ${s.mobile || ''}`
+list.appendChild(div)
+})
+}
+
+function openAdminLogin(){document.getElementById('adminModal').style.display='flex'}
+function closeAdminLogin(){document.getElementById('adminModal').style.display='none'}
+
+function loginAdmin(){
+let user=document.getElementById('adminUser').value.trim()
+let pass=document.getElementById('adminPass').value
+
+if((user==='9759760342'||user==='tanishshrivastav0995@gmail.com') && pass==='T!anish@2006'){
+document.getElementById('adminModal').style.display='none'
+document.getElementById('adminDashboard').style.display='block'
+}
+else{
+document.getElementById('adminMsg').innerText='Invalid credentials'
+}
+}
+
+function uploadNote(){
+let title=document.getElementById('noteTitle').value
+let content=document.getElementById('noteContent').value
+
+if(title && content){
+let div=document.createElement('div')
+div.className='note-item'
+div.innerHTML='<b>'+title+'</b><br>'+content
+document.getElementById('notesList').appendChild(div)
+}
+}
+
+function addResource(){
+let title=document.getElementById('resourceTitle').value
+let link=document.getElementById('resourceLink').value
+
+if(title && link){
+let div=document.createElement('div')
+div.className='resource-item'
+div.innerHTML=`<b>${title}</b><br><a href="${link}" target="_blank">Open Folder</a>`
+document.getElementById('resourceList').appendChild(div)
+}
+}
+
+function addSocial(){
+let name=document.getElementById('socialName').value
+let link=document.getElementById('socialLink').value
+
+if(name && link){
+let btn=document.createElement('button')
+btn.innerText=name
+btn.onclick=()=>openLink(link)
+document.getElementById('socialButtons').appendChild(btn)
+}
+}
+
+window.onclick=function(e){
+if(e.target.classList.contains('modal')) e.target.style.display='none'
+}
+
+</script>
+
+</body>
+</html>
